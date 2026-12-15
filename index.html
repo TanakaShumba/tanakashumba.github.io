@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tanaka Shumba | Cybersecurity Analyst</title>
-<meta name="description" content="Tanaka Shumba, cybersecurity analyst. Network monitoring, threat detection, penetration testing, and incident response. Troy University.">
+<title>Tanaka Shumba | Cybersecurity &amp; Network Security Analyst</title>
+<meta name="description" content="Tanaka Shumba, Computer Science and Cybersecurity graduate (M.S. CS, B.S. Cybersecurity, Troy University). Network traffic analysis, intrusion detection, SOC alert triage, systems administration, and Python security automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@ nav a:hover{color:var(--text)}
 .menu{display:none;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:.85rem;cursor:pointer;align-items:center}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:.9rem;font-weight:500;color:var(--text);transition:border-color .2s,background .2s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:.9rem;font-weight:500;color:var(--text);transition:border-color .2s,background .2s;white-space:nowrap;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
@@ -59,10 +59,14 @@ nav a:hover{color:var(--text)}
 .status b{color:var(--text);font-weight:500}
 
 /* Portrait */
-.portrait .frame{aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 60px -36px rgba(232,163,61,.3)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.portrait .frame{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 60px -36px rgba(232,163,61,.3);cursor:pointer}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:opacity .35s ease}
+.portrait img.lion{position:absolute;inset:0;opacity:0;object-position:center 22%}
+.portrait .frame.alt img.lion{opacity:1}
 .portrait .initials{display:none;height:100%;place-items:center;font-family:'Instrument Serif',serif;font-size:6rem;color:var(--dim)}
 .portrait .caption{margin-top:14px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--dim)}
+.portrait .caption button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+.portrait .caption button:hover{text-decoration:underline}
 
 /* Live topology band */
 .scopeBand{padding:0 0 8px}
@@ -112,10 +116,15 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .card.linked{cursor:pointer}
 .viewRepo{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--accent);text-transform:none;letter-spacing:.02em}
 
-/* Repositories */
+/* Repositories & Filter Bar */
+.filterRow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fbtn{font-family:'JetBrains Mono',monospace;font-size:.74rem;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.fbtn:hover{border-color:var(--accent);color:var(--text)}
+.fbtn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .repo h3{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:500;word-break:break-word}
-.repoNote{margin-bottom:20px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--dim)}
-.repoMore{margin-top:28px;display:flex;justify-content:center}
+.repo p{color:var(--muted);font-size:.88rem}
+.repoNote{margin-bottom:16px;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--dim)}
+.repoMore{margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .muted{color:var(--muted)}
 
 /* Credentials */
@@ -139,7 +148,9 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .row .when{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--dim);padding-top:4px}
 .row h3{font-size:1.1rem;font-weight:600}
 .row .org{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.8rem;margin:2px 0 8px}
-.row p{color:var(--muted);font-size:.93rem;max-width:640px}
+.row p{color:var(--muted);font-size:.93rem;max-width:660px}
+.row ul{margin-top:6px;padding-left:18px;color:var(--muted);font-size:.92rem;max-width:660px}
+.row li{margin-bottom:5px}
 
 /* Skills */
 .stack{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:stretch}
@@ -201,27 +212,32 @@ footer a:hover{color:var(--accent)}
 <main>
   <div class="hero wrap" id="top">
     <div>
-      <span class="eyebrow"><b>SOC analyst</b> · Troy, Alabama</span>
+      <span class="eyebrow"><b>SOC · Network Security · SysAdmin</b> · Troy, Alabama</span>
       <h1>I find threats before they <em>become incidents.</em></h1>
-      <p class="lead">I monitor network traffic, investigate alerts, test systems, and respond to incidents. B.S. in Cybersecurity and M.S. in Computer Science, Troy University, December 2026.</p>
+      <p class="lead">Computer Science and Cybersecurity graduate holding an M.S. in Computer Science and a B.S. in Cybersecurity from Troy University. Skilled in network traffic analysis, intrusion detection, log triage, threat modeling, systems administration, and Python security automation.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#work">Browse my labs</a>
-        <a class="btn" href="resume.pdf" download="Tanaka_Shumba_Resume.pdf">Download résumé</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View résumé ↗</a>
+        <a class="btn" href="resume.pdf" download="Tanaka_Shumba_Resume.pdf">Download PDF ↓</a>
       </div>
       <div class="status">
         <span class="dot"></span>
-        <span>monitoring 4 segments</span>
+        <span>open to SOC, network &amp; sysadmin roles</span>
         <span>·</span>
         <span>last alert <b id="ago">00:00:00</b> ago</span>
       </div>
     </div>
 
     <figure class="portrait">
-      <div class="frame">
-        <img src="profile.jpg" alt="Tanaka Shumba" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="frame" id="portraitFrame" title="Click to toggle Shumba emblem">
+        <img src="profile.jpg" alt="Tanaka Shumba" onerror="this.style.display='none';this.nextElementSibling.nextElementSibling.style.display='grid'">
+        <img class="lion" src="lion-warrior.jpg" alt="Shumba Lion Emblem" onerror="this.style.display='none'">
         <div class="initials">TS</div>
       </div>
-      <figcaption class="caption"><span>Tanaka Shumba</span><span>Troy, Alabama</span></figcaption>
+      <figcaption class="caption">
+        <span>Tanaka Shumba · (334) 482-0211</span>
+        <button type="button" id="toggleEmblemBtn">Shumba mode</button>
+      </figcaption>
     </figure>
   </div>
 
@@ -275,13 +291,13 @@ footer a:hover{color:var(--accent)}
     <div class="wrap">
       <div class="head">
         <div><span class="eyebrow">// what i do</span><h2>Four ways I <em>defend</em> systems.</h2></div>
-        <p>The roles overlap in practice. Detection feeds response, testing shows what to monitor, and AI review follows the same security habits.</p>
+        <p>The disciplines reinforce each other. Packet telemetry sharpens triage, threat modeling guides hardening, and automation removes manual lag.</p>
       </div>
       <div class="roles">
-        <div class="role"><span class="num">01</span><h3>SOC analyst</h3><p>Watch network traffic, tune IDS rules, and sort real alerts from noise in Splunk.</p></div>
-        <div class="role"><span class="num">02</span><h3>Penetration tester</h3><p>Scan, exploit, and document weaknesses in lab networks, web apps, and cloud setups.</p></div>
-        <div class="role"><span class="num">03</span><h3>Incident responder</h3><p>Isolate threats, preserve evidence, and write up what happened and how to prevent it.</p></div>
-        <div class="role"><span class="num">04</span><h3>AI evaluator</h3><p>Review model-written code and security answers for flaws, accuracy, and unsafe patterns.</p></div>
+        <div class="role"><span class="num">01</span><h3>SOC analyst</h3><p>Monitor packet telemetry, tune Snort/Zeek rules, and triage system and Windows Event logs.</p></div>
+        <div class="role"><span class="num">02</span><h3>Network security</h3><p>Segment networks with pfSense and IPTables, inspect TLS/DNS metadata, and detect anomalies.</p></div>
+        <div class="role"><span class="num">03</span><h3>Systems admin</h3><p>Administer Linux and Windows workstations, harden access controls, and resolve network issues.</p></div>
+        <div class="role"><span class="num">04</span><h3>Security automation</h3><p>Build Python tools for CVE vulnerability mapping, log parsing, endpoint auditing, and PII defense.</p></div>
       </div>
     </div>
   </section>
@@ -289,33 +305,45 @@ footer a:hover{color:var(--accent)}
   <section id="work">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow">// case studies</span><h2>Research and <em>labs</em></h2></div>
-        <p>Each project starts with a question about real traffic and ends with a rule, a report, or a fix.</p>
+        <div><span class="eyebrow">// featured work</span><h2>Research and <em>projects</em></h2></div>
+        <p>Core research and security engineering work highlighted on my résumé. Click any linked card to inspect the source.</p>
       </div>
       <div class="grid2">
         <article class="card frame" data-repo="">
-          <div class="top"><span>M.S. thesis</span><span>2026</span></div>
-          <h3>Smart Home IoT Traffic Metadata Analysis</h3>
-          <p>Empirical analysis of encrypted smart home traffic, showing how DNS and TLS metadata can reveal daily routines even when payloads are encrypted.</p>
-          <div class="tools"><span>Wireshark</span><span>Zeek</span><span>Snort</span><span>Kali</span></div>
+          <div class="top"><span>M.S. thesis · Troy University</span><span>2026</span></div>
+          <h3>IoT Network Privacy Analysis</h3>
+          <p>Empirical privacy analysis evaluating smart home IoT device network traffic metadata in isolated virtualized labs—identifying behavioral patterns and information leakage across encrypted flows.</p>
+          <div class="tools"><span>Wireshark</span><span>Zeek</span><span>Snort</span><span>Kali Linux</span><span>VirtualBox</span></div>
+        </article>
+        <article class="card frame" data-repo="soc-alert-triage">
+          <div class="top"><span>SOC &amp; SIEM tooling</span><span>Python</span></div>
+          <h3>SOC Alert Triage &amp; SIEM Log Analysis Suite</h3>
+          <p>Python-based log parsing and triage utilities (soc-alert-triage, siem-log-parser, windows-event-log-analyzer) ingesting system and Windows Event logs to flag suspicious activity and prioritize alerts.</p>
+          <div class="tools"><span>Python</span><span>SIEM Logs</span><span>Windows Events</span><span>Incident Response</span></div>
+        </article>
+        <article class="card frame" data-repo="nmap-threat-model">
+          <div class="top"><span>Threat modeling &amp; VAPT</span><span>Python</span></div>
+          <h3>Nmap Threat Model &amp; CVE Vulnerability Scanner</h3>
+          <p>Authored a threat model for Nmap identifying reconnaissance risks alongside concrete mitigations, paired with an automated scanner mapping Nmap outputs against known CVE records.</p>
+          <div class="tools"><span>Nmap</span><span>Python</span><span>CVE Mapping</span><span>Threat Modeling</span></div>
+        </article>
+        <article class="card frame" data-repo="CyberTrack">
+          <div class="top"><span>Endpoint security</span><span>Python</span></div>
+          <h3>CyberTrack: macOS Security Auditor</h3>
+          <p>Automated endpoint security auditing utility in Python inspecting local Firewall, Gatekeeper, FileVault disk encryption, and open network port configurations.</p>
+          <div class="tools"><span>Python</span><span>Socket</span><span>macOS Hardening</span><span>Rich CLI</span></div>
+        </article>
+        <article class="card frame" data-repo="SafetyShield-AI">
+          <div class="top"><span>AI safety &amp; privacy</span><span>Edge AI</span></div>
+          <h3>SafetyShield AI: Real-Time PII &amp; Threat Interceptor</h3>
+          <p>Privacy-focused edge deployment framework built with Python, spaCy NER, and DistilBERT Transformers to detect predatory intent and redact PII in real time.</p>
+          <div class="tools"><span>Python</span><span>spaCy NER</span><span>DistilBERT</span><span>PII Redaction</span></div>
         </article>
         <article class="card frame" data-repo="">
-          <div class="top"><span>SOC lab</span><span>2026</span></div>
-          <h3>Network Intrusion Detection and SIEM Telemetry Lab</h3>
-          <p>A segmented virtual SOC that catches port scans, brute-force attempts, and odd packet flows using custom Snort and Zeek rules, with alerts sent to Splunk.</p>
-          <div class="tools"><span>Suricata</span><span>Snort</span><span>Splunk</span><span>pfSense</span></div>
-        </article>
-        <article class="card frame" data-repo="">
-          <div class="top"><span>Systems</span><span>2026</span></div>
-          <h3>Hardware Sanitization and Endpoint Hardening</h3>
-          <p>Firmware-level ATA Secure Erase for decommissioning enterprise drives, plus audits of device connection logs and access-control settings on lab endpoints.</p>
-          <div class="tools"><span>ATA Secure Erase</span><span>Log auditing</span><span>Access control</span></div>
-        </article>
-        <article class="card frame" data-repo="">
-          <div class="top"><span>Automation</span><span>2026</span></div>
-          <h3>Phishing Homoglyph and Passive OSINT Analyzer</h3>
-          <p>Python automation that detects deceptive IDN homoglyph domains and inspects passive DNS and header metadata for phishing indicators.</p>
-          <div class="tools"><span>Python</span><span>OSINT</span><span>DNS/TLS</span></div>
+          <div class="top"><span>SOC lab &amp; systems</span><span>Infrastructure</span></div>
+          <h3>Network IDS Telemetry &amp; Endpoint Hardening</h3>
+          <p>Segmented virtual SOC monitoring port scans and brute-force attempts via Snort/Zeek and pfSense, combined with ATA Secure Erase sanitization and workstation access-control hardening.</p>
+          <div class="tools"><span>pfSense</span><span>IPTables</span><span>Snort</span><span>ATA Secure Erase</span></div>
         </article>
       </div>
     </div>
@@ -325,11 +353,21 @@ footer a:hover{color:var(--accent)}
     <div class="wrap">
       <div class="head">
         <div><span class="eyebrow">// open source</span><h2>Tools I <em>built</em></h2></div>
-        <p>Every public repository on my GitHub. Forks and the profile repository are excluded.</p>
+        <p>Filterable index of my public security repositories on GitHub. Forks and profile repos excluded.</p>
+      </div>
+      <div class="filterRow" id="repoFilters" role="tablist" aria-label="Filter repositories">
+        <button class="fbtn active" type="button" data-cat="all">All tools</button>
+        <button class="fbtn" type="button" data-cat="soc">SOC, SIEM &amp; Logs</button>
+        <button class="fbtn" type="button" data-cat="vapt">VAPT &amp; Recon</button>
+        <button class="fbtn" type="button" data-cat="net">Network &amp; Cloud</button>
+        <button class="fbtn" type="button" data-cat="app">AI &amp; AppSec</button>
       </div>
       <p class="repoNote" id="repoNote">Loading repositories…</p>
       <div class="grid2" id="repos"></div>
-      <div class="repoMore"><a class="btn" id="repoAll" href="https://github.com/TanakaShumba?tab=repositories" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+      <div class="repoMore">
+        <button class="btn" id="repoToggle" type="button" style="display:none">Show all repositories</button>
+        <a class="btn" id="repoAll" href="https://github.com/TanakaShumba?tab=repositories" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
     </div>
   </section>
 
@@ -373,13 +411,37 @@ footer a:hover{color:var(--accent)}
     <div class="wrap">
       <div class="head">
         <div><span class="eyebrow">// experience</span><h2>Experience and <em>education</em></h2></div>
-        <p>Roles and education, most recent first.</p>
+        <p>Roles and academic credentials, most recent first.</p>
       </div>
       <div class="log">
-        <div class="row"><div class="when">Sept 2025 to Dec 2026</div><div><h3>Student Worker, Computer Science Dept.</h3><div class="org">Troy University</div><p>Keep lab systems and networks reliable and secure. Coach students on cybersecurity fundamentals, programming, and introductory threat analysis.</p></div></div>
-        <div class="row"><div class="when">2026</div><div><h3>AI Trainer</h3><div class="org">Snorkel AI</div><p>Built datasets and wrote technical prompts to train and benchmark LLMs. Reviewed model-generated code and cybersecurity answers for security flaws, accuracy, and reasoning.</p></div></div>
-        <div class="row"><div class="when">Dec 2026</div><div><h3>M.S. Computer Science (Cybersecurity)</h3><div class="org">Troy University</div><p>Thesis: an empirical analysis of privacy leakage in smart home IoT devices using network traffic metadata.</p></div></div>
-        <div class="row"><div class="when">Dec 2023</div><div><h3>B.S. Cybersecurity</h3><div class="org">Troy University</div><p>Network security, IDS/IPS, incident response, threat detection, and vulnerability assessment.</p></div></div>
+        <div class="row">
+          <div class="when">Sept 2025 to Dec 2026</div>
+          <div>
+            <h3>Student Worker, Computer Science Department</h3>
+            <div class="org">Troy University · Troy, AL</div>
+            <ul>
+              <li>Maintained and administered departmental computer lab workstations and local networks across Linux and Windows environments, ensuring system availability, configuration consistency, and baseline security compliance.</li>
+              <li>Diagnosed and resolved hardware, operating system, and network connectivity issues to minimize lab downtime for faculty and students.</li>
+              <li>Mentored and supported undergraduate students in cybersecurity fundamentals, Python, Java, and C++ programming, and introductory network packet and threat analysis.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">Dec 2026</div>
+          <div>
+            <h3>Master of Science (M.S.) in Computer Science</h3>
+            <div class="org">Troy University · Troy, AL</div>
+            <p>Thesis: Empirical privacy analysis evaluating smart home IoT device network traffic metadata using Wireshark, Zeek, Snort, and Kali Linux.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">Dec 2023</div>
+          <div>
+            <h3>Bachelor of Science (B.S.) in Cybersecurity</h3>
+            <div class="org">Troy University · Troy, AL</div>
+            <p>Network traffic and telemetry analysis, intrusion detection and prevention (IDS/IPS), incident response, threat modeling, and vulnerability assessment.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -387,14 +449,14 @@ footer a:hover{color:var(--accent)}
   <section id="skills">
     <div class="wrap">
       <div class="head">
-        <div><span class="eyebrow">// skills</span><h2>Skills</h2></div>
-        <p>Grouped by the discipline each tool supports.</p>
+        <div><span class="eyebrow">// skills</span><h2>Technical <em>skills</em></h2></div>
+        <p>Grouped by operational domain from my résumé.</p>
       </div>
       <div class="stack">
-        <div class="box"><h4>Monitor and detect</h4><ul><li>Wireshark</li><li>Zeek</li><li>Snort</li><li>Suricata</li><li>Splunk</li><li>Wazuh</li></ul></div>
-        <div class="box"><h4>Test and exploit</h4><ul><li>Nmap</li><li>Burp Suite</li><li>Metasploit</li><li>Nessus</li><li>OWASP ZAP</li><li>Nikto</li></ul></div>
-        <div class="box"><h4>Respond and harden</h4><ul><li>pfSense</li><li>IPTables</li><li>UFW</li><li>ATA Secure Erase</li><li>Log auditing</li><li>Access control</li></ul></div>
-        <div class="box"><h4>Code and systems</h4><ul><li>Python</li><li>Bash</li><li>PowerShell</li><li>Java</li><li>C++</li><li>Docker</li><li>Kali Linux</li><li>Ubuntu</li></ul></div>
+        <div class="box"><h4>Security &amp; monitoring tools</h4><ul><li>Wireshark</li><li>Zeek</li><li>Snort</li><li>Suricata</li><li>Nmap</li><li>pfSense</li><li>IPTables</li><li>Kali Linux</li><li>SIEM Log Analysis</li></ul></div>
+        <div class="box"><h4>Security domains</h4><ul><li>Network Traffic &amp; Telemetry</li><li>IDS / IPS</li><li>Incident Response</li><li>SOC Alert Triage</li><li>Threat Modeling</li><li>Vulnerability Assessment</li><li>Access Control</li><li>Secure Data Sanitization</li></ul></div>
+        <div class="box"><h4>Programming &amp; scripting</h4><ul><li>Python (AsyncIO, Pandas, Socket)</li><li>Java</li><li>C++</li><li>SQL</li><li>Bash</li></ul></div>
+        <div class="box"><h4>Operating systems &amp; environments</h4><ul><li>Linux (Ubuntu, Kali)</li><li>Windows</li><li>macOS</li><li>VirtualBox</li><li>Docker</li></ul></div>
       </div>
     </div>
   </section>
@@ -407,7 +469,9 @@ footer a:hover{color:var(--accent)}
       </div>
       <div class="contact-actions">
         <a class="btn btn-primary" href="mailto:tanakashumba04@gmail.com">tanakashumba04@gmail.com <span>→</span></a>
+        <a class="btn" href="tel:+13344820211">(334) 482-0211 <span>↗</span></a>
         <a class="btn" href="https://www.linkedin.com/in/tanakashumba-" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a class="btn" href="https://github.com/TanakaShumba" target="_blank" rel="noopener">GitHub <span>↗</span></a>
       </div>
     </div>
   </section>
@@ -416,7 +480,7 @@ footer a:hover{color:var(--accent)}
 <footer>
   <div class="wrap">
     <span>© 2026 Tanaka Shumba</span>
-    <span>Troy, Alabama</span>
+    <span>Troy, Alabama · (334) 482-0211</span>
     <span><a href="https://github.com/TanakaShumba" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/tanakashumba-" target="_blank" rel="noopener">LinkedIn</a> · <a href="resume.pdf" download="Tanaka_Shumba_Resume.pdf">Résumé</a></span>
   </div>
 </footer>
@@ -440,6 +504,19 @@ footer a:hover{color:var(--accent)}
   });
 })();
 
+// Portrait toggle (profile.jpg <-> lion-warrior.jpg)
+(function () {
+  var frame = document.getElementById('portraitFrame');
+  var btn = document.getElementById('toggleEmblemBtn');
+  if (!frame || !btn) return;
+  function flip() {
+    var alt = frame.classList.toggle('alt');
+    btn.textContent = alt ? 'Photo mode' : 'Shumba mode';
+  }
+  frame.addEventListener('click', flip);
+  btn.addEventListener('click', flip);
+})();
+
 // Status counter: time since the last alert shown in the hero
 (function () {
   var el = document.getElementById('ago');
@@ -453,38 +530,82 @@ footer a:hover{color:var(--accent)}
   setInterval(tick, 1000);
 })();
 
-// Tools I built: live from GitHub when available, saved list when GitHub blocks requests.
-// Case file cards with data-repo="repo-name" link to that repo when it exists.
+// Tools I built: live from GitHub with category filters, concise descriptions, and expand toggle.
 (function () {
   var user = 'TanakaShumba';
   var excluded = [user.toLowerCase(), (user + '.github.io').toLowerCase()];
 
-  // Saved copy of the public repositories, used when the live GitHub list cannot load.
-  // Update this list when you add or delete repositories.
+  var META = {
+    'safetyshield-ai': { cat: 'app', desc: 'Real-time PII redaction and predatory intent interception framework built with spaCy NER and DistilBERT.' },
+    'subsniper': { cat: 'vapt', desc: 'High-concurrency AsyncIO reconnaissance bot scanning 500+ subdomains/min for takeover vulnerabilities.' },
+    'cybertrack': { cat: 'soc', desc: 'Automated macOS endpoint security auditor inspecting Firewall, Gatekeeper, FileVault, and open ports.' },
+    'medichat': { cat: 'app', desc: 'Multilingual patient intake and clinical risk triage assistant supporting 20+ languages.' },
+    'soc-alert-triage': { cat: 'soc', desc: 'Prioritizes incoming SOC alerts by severity, indicator confidence, and incident response workflow.' },
+    'siem-log-parser': { cat: 'soc', desc: 'Parses and normalizes raw SIEM log exports to surface high-severity security anomalies.' },
+    'windows-event-log-analyzer': { cat: 'soc', desc: 'Inspects Windows Event logs for failed logon bursts, privilege escalation, and suspicious services.' },
+    'automated-vulnerability-scanner': { cat: 'vapt', desc: 'Parses Nmap JSON scan outputs and maps exposed services and ports against known CVE records.' },
+    'nmap-threat-model': { cat: 'vapt', desc: 'Threat model for Nmap identifying reconnaissance risks alongside concrete mitigation strategies.' },
+    'phishing-email-detector': { cat: 'app', desc: 'Analyzes email headers and deceptive linguistic cues to detect phishing attempts.' },
+    'cloud-misconfig-scanner': { cat: 'net', desc: 'Audits cloud storage, IAM permissions, and exposed security group rules for misconfigurations.' },
+    'cloud-security-checker': { cat: 'net', desc: 'Validates cloud service configurations against baseline security controls.' },
+    'python-network-scanner': { cat: 'net', desc: 'Fast TCP/ARP host discovery and port enumeration scanner written in Python.' },
+    'voip-traffic-analyzer': { cat: 'net', desc: 'Captures and inspects local VoIP RTP packet streams for traffic anomalies.' },
+    'simple-ids': { cat: 'soc', desc: 'Lightweight signature and threshold-based Intrusion Detection System simulation in Python.' },
+    'malware-analyzer': { cat: 'soc', desc: 'Static file triage simulator checking hashes, entropy, and suspicious indicators.' },
+    'login-bruteforce-simulator': { cat: 'vapt', desc: 'Local Flask login server and client testing brute-force resilience and rate limiting.' },
+    'password-security-demo': { cat: 'vapt', desc: 'Demonstrates cryptographic password salting, hashing, and resistance to offline attacks.' },
+    'ethical-hacking-sim': { cat: 'vapt', desc: 'Controlled lab simulations of reconnaissance and defensive countermeasures.' },
+    'basic-pen-test': { cat: 'vapt', desc: 'Automated banner grabbing and baseline vulnerability enumeration script.' },
+    'secure-hospital-system': { cat: 'app', desc: 'Role-based access control (RBAC) and audit-logged healthcare record management system.' },
+    'healthcare_system': { cat: 'app', desc: 'Flask-based healthcare portal demonstrating hardened authentication and session handling.' },
+    'cybersecurity-lab-series': { cat: 'soc', desc: 'Hands-on scripts for network packet capture, VoIP inspection, and defense fundamentals.' },
+    'security-awareness-mini-course': { cat: 'app', desc: 'Interactive introductory module covering phishing defense and endpoint hygiene.' }
+  };
+
   var FALLBACK = [
-    'ShadowProbe-API', 'TraceArchitect-AI', 'SafetyShield-AI', 'SubSniper', 'MediChat',
-    'CyberTrack', 'HoneyPing', 'CloudSentinel', 'CyberHunt', 'ThreatHawk', 'LogGuardian',
-    'python-network-scanner', 'automated-vulnerability-scanner', 'siem-log-parser',
-    'phishing-email-detector', 'windows-event-log-analyzer', 'soc-alert-triage',
-    'cloud-misconfig-scanner', 'nmap-threat-model', 'malware-analyzer', 'ethical-hacking-sim',
-    'cloud-security-checker', 'basic-pen-test', 'simple-ids', 'cybersecurity-lab-series',
-    'secure-hospital-system', 'voip-traffic-analyzer', 'Healthcare_System',
-    'Login-BruteForce-Simulator', 'password-security-demo', 'security-awareness-mini-course'
+    'SafetyShield-AI', 'SubSniper', 'CyberTrack', 'soc-alert-triage', 'siem-log-parser',
+    'windows-event-log-analyzer', 'automated-vulnerability-scanner', 'nmap-threat-model',
+    'phishing-email-detector', 'cloud-misconfig-scanner', 'python-network-scanner',
+    'voip-traffic-analyzer', 'simple-ids', 'malware-analyzer', 'Login-BruteForce-Simulator',
+    'password-security-demo', 'MediChat', 'secure-hospital-system', 'cloud-security-checker',
+    'ethical-hacking-sim', 'basic-pen-test', 'cybersecurity-lab-series', 'Healthcare_System',
+    'security-awareness-mini-course'
   ];
 
   var grid = document.getElementById('repos');
   var repoAll = document.getElementById('repoAll');
+  var toggleBtn = document.getElementById('repoToggle');
   var note = document.getElementById('repoNote');
   var caseCards = document.querySelectorAll('#work .card[data-repo]');
+
+  var allRepos = [];
+  var activeCat = 'all';
+  var showAll = false;
+  var INITIAL_LIMIT = 8;
 
   function monthYear(iso) {
     var d = new Date(iso);
     return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   }
 
-  function render(repos) {
+  function classify(repo) {
+    var key = repo.name.toLowerCase();
+    if (META[key]) return META[key];
+    if (/log|siem|soc|ids|malware|track|lab/.test(key)) return { cat: 'soc', desc: repo.description || 'Security monitoring and log analysis tool.' };
+    if (/nmap|vuln|pen|brute|password|hack|sniper/.test(key)) return { cat: 'vapt', desc: repo.description || 'Vulnerability assessment and reconnaissance utility.' };
+    if (/net|cloud|voip|ping/.test(key)) return { cat: 'net', desc: repo.description || 'Network telemetry and cloud security scanner.' };
+    return { cat: 'app', desc: repo.description || 'Python security and application engineering repository.' };
+  }
+
+  function render() {
     grid.innerHTML = '';
-    repos.forEach(function (r) {
+    var filtered = allRepos.filter(function (r) {
+      return activeCat === 'all' || classify(r).cat === activeCat;
+    });
+    var visible = showAll ? filtered : filtered.slice(0, INITIAL_LIMIT);
+
+    visible.forEach(function (r) {
+      var info = classify(r);
       var a = document.createElement('a');
       a.className = 'card repo';
       a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
@@ -492,25 +613,38 @@ footer a:hover{color:var(--accent)}
       var top = document.createElement('div');
       top.className = 'top';
       var lang = document.createElement('span');
-      lang.textContent = r.language || 'Code';
+      lang.textContent = r.language || 'Python';
       var when = document.createElement('span');
-      when.textContent = r.updated_at ? 'Updated ' + monthYear(r.updated_at) : 'Repository';
+      when.textContent = r.updated_at ? 'Updated ' + monthYear(r.updated_at) : 'GitHub ↗';
       top.append(lang, when);
 
       var h = document.createElement('h3');
       h.textContent = r.name;
 
-      var stars = document.createElement('div');
-      stars.className = 'tools';
+      var desc = document.createElement('p');
+      desc.textContent = r.description || info.desc;
+
+      var tools = document.createElement('div');
+      tools.className = 'tools';
+      var catTag = document.createElement('span');
+      catTag.textContent = info.cat.toUpperCase();
+      tools.appendChild(catTag);
       if (r.stargazers_count > 0) {
         var s = document.createElement('span');
         s.textContent = '★ ' + r.stargazers_count;
-        stars.appendChild(s);
+        tools.appendChild(s);
       }
 
-      a.append(top, h, stars);
+      a.append(top, h, desc, tools);
       grid.appendChild(a);
     });
+
+    if (filtered.length > INITIAL_LIMIT) {
+      toggleBtn.style.display = 'inline-flex';
+      toggleBtn.textContent = showAll ? 'Show fewer' : 'Show all ' + filtered.length + ' tools';
+    } else {
+      toggleBtn.style.display = 'none';
+    }
   }
 
   function linkCases(repos) {
@@ -518,9 +652,9 @@ footer a:hover{color:var(--accent)}
       var name = (card.getAttribute('data-repo') || '').toLowerCase();
       if (!name) return;
       var match = repos.filter(function (r) { return r.name.toLowerCase() === name; })[0];
-      if (!match) return;
+      var url = match ? match.html_url : 'https://github.com/' + user + '/' + card.getAttribute('data-repo');
       card.classList.add('linked');
-      card.addEventListener('click', function () { window.open(match.html_url, '_blank', 'noopener'); });
+      card.addEventListener('click', function () { window.open(url, '_blank', 'noopener'); });
       var view = document.createElement('span');
       view.className = 'viewRepo';
       view.textContent = 'View repo ↗';
@@ -528,14 +662,29 @@ footer a:hover{color:var(--accent)}
     });
   }
 
+  document.querySelectorAll('#repoFilters .fbtn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#repoFilters .fbtn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-cat');
+      showAll = false;
+      render();
+    });
+  });
+
+  toggleBtn.addEventListener('click', function () {
+    showAll = !showAll;
+    render();
+  });
+
   function useFallback() {
-    var repos = FALLBACK.map(function (name) {
+    allRepos = FALLBACK.map(function (name) {
       return { name: name, html_url: 'https://github.com/' + user + '/' + name };
     });
-    render(repos);
-    linkCases(repos);
-    repoAll.textContent = 'View all ' + repos.length + ' on GitHub ↗';
-    note.textContent = 'Live list is unavailable right now, so this is the saved list.';
+    render();
+    linkCases(allRepos);
+    repoAll.textContent = 'View all ' + allRepos.length + ' on GitHub ↗';
+    note.textContent = 'Showing saved repository index (' + allRepos.length + ' public repositories).';
   }
 
   note.textContent = 'Loading repositories…';
@@ -543,12 +692,12 @@ footer a:hover{color:var(--accent)}
   fetch('https://api.github.com/users/' + user + '/repos?per_page=100&sort=updated')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (list) {
-      var repos = list.filter(function (r) {
+      allRepos = list.filter(function (r) {
         return !r.fork && excluded.indexOf(r.name.toLowerCase()) === -1;
       });
-      render(repos);
-      linkCases(repos);
-      repoAll.textContent = 'View all ' + repos.length + ' on GitHub ↗';
+      render();
+      linkCases(allRepos);
+      repoAll.textContent = 'View all ' + allRepos.length + ' on GitHub ↗';
       note.textContent = '';
     })
     .catch(useFallback);
